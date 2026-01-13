@@ -1,0 +1,465 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Portfolio | Lintang</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <style>
+            :root {
+                --primary: #2563eb;
+                --secondary: #64748b;
+                --accent: #f1f5f9;
+                --text: #1e293b;
+                --background: #ffffff;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Inter', sans-serif;
+                color: var(--text);
+                background: var(--background);
+                line-height: 1.6;
+                overflow-x: hidden;
+            }
+
+            .section {
+                opacity: 0;
+                transform: translateY(50px);
+                transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            }
+
+            .section.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .grid-line {
+                position: absolute;
+                background: rgba(0, 0, 0, 0.11);
+                z-index: -1;
+            }
+
+            .project-card {
+                transition: all 0.3s ease;
+                border: 1px solid rgba(0, 0, 0, 0.1);
+            }
+
+            .project-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            }
+
+            .skill-bar {
+                transition: width 1.5s ease-in-out;
+            }
+
+            .nav-link {
+                position: relative;
+            }
+
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                width: 0;
+                height: 2px;
+                bottom: -5px;
+                left: 0;
+                background-color: var(--primary);
+                transition: width 0.3s ease;
+            }
+
+            .nav-link:hover::after {
+                width: 100%;
+            }
+        </style>
+    </head>
+    <body class="min-h-screen bg-white">
+        <!-- Grid Lines for Swiss Design -->
+        <div class="grid-line" style="left: 16.666%; width: 1px; height: 100vh;"></div>
+        <div class="grid-line" style="left: 33.333%; width: 1px; height: 100vh;"></div>
+        <div class="grid-line" style="left: 50%; width: 1px; height: 100vh;"></div>
+        <div class="grid-line" style="left: 66.666%; width: 1px; height: 100vh;"></div>
+        <div class="grid-line" style="left: 83.333%; width: 1px; height: 100vh;"></div>
+
+
+        <!-- Navigation -->
+        <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-sm z-50 border-b border-gray-100">
+            <div class="max-w-6xl mx-auto px-6 py-4">
+                <div class="flex justify-between items-center">
+                    <div class="text-2xl font-semibold tracking-tight">
+                        <span class="text-blue-600">Lintang G</span>
+                    </div>
+                    <div class="hidden md:flex space-x-8">
+                        <a href="#home" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">Home</a>
+                        <a href="#about" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">About</a>
+                        <a href="#projects" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">Projects</a>
+                        <a href="#contact" class="nav-link text-gray-700 hover:text-blue-600 transition-colors">Contact</a>
+                    </div>
+                    <button class="md:hidden text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen py-64     grid grid-cols-1 items-center justify-center overflow-hidden">
+            <div id="hero-content" class="grid lg:grid-cols-2  gap-14 mx-auto max-w-6xl px-6 py-20">
+                <div class="mb-8">
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight">
+                        <span id="wave" class="text-gray-900">Lintang</span>
+                        <span class="text-blue-600 mt-2">[:</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                        Interested in exploring a bunch of fields 
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-12 justify-center">
+                    <a id="myBtn" href="#projects" class="px-8 my-auto py-3 bg-blue-600 text-white rounded-full text-center font-medium h-12 hover:bg-blue-700 transition-colors">
+                        View Work
+                    </a>
+                   <a id="myBtn" href="#contact" class="px-8 my-auto py-3 border bg-white border-gray-300 text-gray-700 rounded-full text-center h-12 font-medium hover:border-blue-600 hover:text-blue-600 transition-colors">
+                        Get in Touch
+                    </a>    
+                </div>
+            </div>
+                <div class="pt-32 animate-bounce">
+                    <svg class="mx-auto w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </div>
+        </section>
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-gray-50">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="section mb-16">
+                    <h2 class="text-4xl font-bold text-center mb-4">About Me</h2>
+                    <p class="text-gray-600 text-center max-w-2xl mx-auto">
+                        Passionate about creating meaningful digital experiences through clean design and thoughtful implementation
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="section">
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                            <h3 class="text-2xl font-semibold mb-6">Background</h3>
+                            <p class="text-gray-700 mb-6 leading-relaxed">
+                                Still learnin and exploring many fields trying to find what's best for me
+                            </p>
+                            <p class="text-gray-700 leading-relaxed">
+                                I believe in simplicity, precision, and attention to detail 
+                                Every pixel matters, and every interaction should feel intentional
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                            <h3 class="text-2xl font-semibold mb-6">Skills & Expertise</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-gray-700">UI/UX Design</span>
+                                        <span class="text-blue-600">70%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="skill-bar bg-blue-600 h-2 rounded-full" style="width: 0%" data-width="70%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-gray-700">Frontend Development</span>
+                                        <span class="text-blue-600">62%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="skill-bar bg-blue-600 h-2 rounded-full" style="width: 0%" data-width="62%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-gray-700">Backend Development</span>
+                                        <span class="text-blue-600">38%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="skill-bar bg-blue-600 h-2 rounded-full" style="width: 0%" data-width="38%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="section mb-16 text-center">
+                    <h2 class="text-4xl font-bold mb-4">Featured Projects</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">
+                        Some works i have done
+                    </p>
+                </div>
+                <!-- 1 -->
+                <div class=" grid grid-cols-2 gap-10 mb-28">
+                    <div class="section">
+                        <p class="text-right">Building a responsive front end requires a careful selection of the right tools for the job. You can spend countless hours iterating through different configurations, adjusting parameters and fine-tuning the components. It's an intricate dance of code and design, where the smallest change can have a butterfly effect on the entire user experience. The process is a testament to the idea that sometimes, the most complex systems are built from the simplest of parts, arranged in a way that just makes sense.</p>
+                    </div>
+                    <div class="section project-card bg-white rounded-2xl p-6">
+                        <div class="mb-4">
+                            <img src="images\Screenshot 2025-09-02 071514.png"class="w-full h-48 object-cover rounded-lg" />
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">PyLearn</h3>
+                        <p class="text-gray-600 mb-4">A python learning app</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">Figma</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2 -->
+                <div class=" grid grid-cols-2 gap-10 mb-28">
+                    <div class="section project-card bg-white rounded-2xl p-6">
+                        <div class="mb-4">
+                            <img src="images/Screenshot 2025-09-02 072052.png"class="w-full h-48 object-cover rounded-lg" />
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Online library web</h3>
+                        <p class="text-gray-600 mb-4">Easily accessible onlinr library</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">Figma</span>
+                        </div>
+                    </div>
+                    <div class="section">
+                        <p>The back end of any successful application is a silent, unseen powerhouse. It’s where the real work happens, far from the polished interface and flashy animations. Data is processed, logic is executed, and everything is orchestrated with a precision that borders on the obsessive. It's a world of APIs and databases, of queries and calls, where the flow of information is everything. Without a robust back end, even the most beautiful app is just a shell, a hollow facade with nothing behind it.</p>
+                    </div>
+                </div>
+
+                <!-- 3 -->
+                <div class=" grid grid-cols-2 gap-10 mb-28">
+                    <div class="section">
+                        <p class="text-right">In the world of web development, a framework provides the scaffolding, a pre-built structure that allows you to start building right away. But choosing the right one is like picking a partner for a long journey; you need to find one that aligns with your goals and can handle whatever challenges lie ahead. Some are opinionated, guiding you down a specific path, while others offer a blank canvas, giving you the freedom to build as you see fit. The framework is just a starting point, however. The true artistry lies in what you build on top of it.</p>
+                    </div>
+                    <div class="section project-card bg-white rounded-2xl p-6">
+                        <div class="mb-4">
+                            <img src="images/Screenshot 2025-09-02 075953.png"class="w-full h-48 object-cover rounded-lg" />
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">WijayaRent</h3>
+                        <p class="text-gray-600 mb-4">Easy to use car rental website</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">Tailwind</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">PHP</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 -->
+                <div class=" grid grid-cols-2 gap-10 mb-28">
+                    <div class="section project-card bg-white rounded-2xl p-6">
+                        <div class="mb-4">
+                            <img src="images/Screenshot 2025-09-04 104841.png"class="w-full h-48 object-cover rounded-lg" />
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Sleepstay</h3>
+                        <p class="text-gray-600 mb-4">A hotel booking mobile app</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">Flutter</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">Dart</span>
+                        </div>
+                    </div>
+                    <div class="section">
+                        <p>A well-architected mobile app is an exercise in resourcefulness. It must be powerful yet lightweight, fast yet feature-rich. Developers spend their days weighing trade-offs, deciding what to include and what to leave on the cutting room floor. The user demands a seamless experience, an app that anticipates their needs and responds in a flash. This requires a deep understanding of mobile ecosystems and a commitment to continuous optimization, ensuring that every line of code serves a purpose and contributes to the overall goal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class=" py-20 bg-gray-50">
+            <div class=" mx-auto max-w-4xl">
+                <div class="section text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Get in Touch</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto"> 
+                    Interested in knowing me more?
+                </p>
+                    <div class="pt-5">
+                        <div class="flex flex-col items-center space-y-4">
+                        <a href="mailto:lintang.ghifari2009@gmail.com" 
+                            class="text-gray-800 hover:text-blue-600 transition-colors">
+                            lintang.ghifari2009@gmail.com
+                        </a>
+                            <div class="flex justify-center space-x-6">
+                                <a href="https://github.com/Lintang-G" target="_blank" 
+                                class="text-gray-600 hover:text-blue-600 transition-colors">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                </svg>
+                                </a>
+                                <a href="https://www.linkedin.com/in/lintang-ghifari-85206534b/" target="_blank" 
+                                class="text-gray-600 hover:text-blue-600 transition-colors">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                                </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-gray-100 py-12">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="mb-6 md:mb-0">
+                        <div class="text-2xl font-semibold md:items-center">
+                            <span class="text-blue-600">Lintang G</span>
+                        </div>  
+                        <p class="text-gray-600 mt-2">Crafting digital excellence</p>
+                    </div>
+                    <div class="flex space-x-6">
+                        <a href="https://github.com/Lintang-G" target="_blank" class="text-gray-600 hover:text-blue-600 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/lintang-ghifari-85206534b/" target="_blank" class="text-gray-600 hover:text-blue-600 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="border-t border-gray-200 mt-8 pt-8 text-center">
+                    <p class="text-gray-600">© 2025 Portfolio. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+        <script>
+            const h1 = document.getElementById("wave");
+            const letters = h1.textContent.split("");
+            h1.textContent = "";
+            letters.forEach(letter => {
+                const span = document.createElement("span");
+                span.textContent = letter;
+                h1.appendChild(span);
+            });
+
+            gsap.from("#wave span", {
+                y: 20,         // move letters up/down
+                opacity: 0,    // fade in
+                stagger: 0.1,  // delay between each letter
+                ease: "easeInOut",
+                duration: 0.6
+            });
+
+            // Looping wave animation
+            gsap.to("#wave span", {
+                y: -10,
+                repeat: -1,          // infinite
+                yoyo: true,          // goes back and forth
+                stagger: {
+                each: 0.1,         // delay between letters
+                repeat: -1
+                },
+                ease: "sine.inOut",
+                duration: 0.5
+            });
+            const btn = document.getElementById("myBtn");
+
+            btn.addEventListener("mouseenter", () => {
+                gsap.to(btn, { 
+                scale: 1.1, 
+                boxShadow: "0px 8px 20px rgba(0,0,0,0.3)",
+                duration: 0.3, 
+                ease: "power2.out"
+                });
+            });
+
+            btn.addEventListener("mouseleave", () => {
+                gsap.to(btn, { 
+                scale: 1, 
+                boxShadow: "0px 4px 6px rgba(0,0,0,0.2)",
+                duration: 0.3, 
+                ease: "power2.inOut"
+                });
+            });
+
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        // Animate skill bars
+                        if (entry.target.querySelector('.skill-bar')) {
+                            const skillBars = entry.target.querySelectorAll('.skill-bar');
+                            skillBars.forEach(bar => {
+                                const width = bar.getAttribute('data-width');
+                                setTimeout(() => {
+                                    bar.style.width = width;
+                                }, 200);
+                            });
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections
+            document.querySelectorAll('.section').forEach(section => {
+                observer.observe(section);
+            });
+
+            // Smooth scrolling for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Parallax effect for hero section
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const hero = document.getElementById('hero-content');
+                if (hero) {
+                    hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                }
+            });
+
+            // Initialize animations on load
+            window.addEventListener('load', () => {
+                // Trigger initial animations
+                document.querySelectorAll('.section').forEach((section, index) => {
+                    setTimeout(() => {
+                        const rect = section.getBoundingClientRect();
+                        if (rect.top < window.innerHeight * 0.8) {
+                            section.classList.add('visible');
+                        }
+                    }, index * 100);
+                });
+            });
+        </script>
+    </body>
+    </html>
+

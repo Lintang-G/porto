@@ -1,0 +1,27 @@
+<section class="h-screen flex items-center justify-center bg-white">
+  <h1 class="text-4xl">Light Section</h1>
+</section>
+
+<section id="transition" class="h-screen flex items-center justify-center">
+  <h1 class="text-4xl">Transitioning...</h1>
+</section>
+
+<section class="h-screen flex items-center justify-center bg-gray-900 text-white">
+  <h1 class="text-4xl">Dark Section</h1>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.to("#transition", {
+  backgroundColor: "#111827", // target dark background
+  scrollTrigger: {
+    trigger: "#transition",
+    start: "top center",
+    end: "bottom center",
+    scrub: true
+  }
+});
+</script>
